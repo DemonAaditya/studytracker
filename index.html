@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study Tracker</title>
+<meta name="description" content="A mobile-friendly study tracker: homework, exam datesheet, calendar reminders, notes, focus timer and study streak.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef3f8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Study Tracker">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><div><h1>Study <span>Tracker</span></h1>
+  <p class="sub" id="today"></p></div>
+  <div class="themes"><button class="btn alt sm" id="tbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tpop"><span class="tdot" id="tdot"></span>Theme</button><div class="tpop" id="tpop" role="group" aria-label="Choose theme" hidden><div class="tl">Colours</div><div id="swatches"></div><div class="tl">Wallpaper</div><div id="walls"></div><small id="tname"></small></div></div></div>
+  <nav class="nav" id="nav" aria-label="Dashboards"></nav>
+
+  <section class="sheet plain" data-v="home" aria-label="Greeting">
+    <h2 class="hi" id="hi"></h2>
+    <p class="idline" id="idLine" hidden></p>
+    <p class="meta" id="hiSub"></p>
+    <div class="idf">
+      <div><label for="uname">Your name</label><input id="uname" maxlength="30" placeholder="Type your name"></div>
+      <div><label for="uclass">Class</label><input id="uclass" maxlength="20" placeholder="e.g. 8th B"></div>
+      <div><label for="uschool">School</label><input id="uschool" maxlength="60" placeholder="School name"></div>
+    </div>
+  </section>
+
+  <section class="sheet plain" data-v="home" aria-label="Clock">
+    <div class="clockrow" id="flip" role="img" aria-label="Current time"></div>
+    <p class="meta" style="text-align:center;margin:10px 0 0">24-hour clock</p>
+  </section>
+
+  <div class="cards" data-v="home">
+    <a class="card" href="#homework"><b id="cHw">0</b><span>homework pending</span></a>
+    <a class="card" href="#exams"><b id="cEx">None</b><span id="cExT">no upcoming exam</span></a>
+    <a class="card" href="#notes"><b id="cNo">0</b><span>notes saved</span></a>
+    <a class="card" href="#focus"><b id="cFo">25</b><span>minute focus session</span></a>
+    <a class="card" href="#calendar"><b id="cCal">0</b><span>events this week</span></a>
+  </div>
+
+  <section class="sheet plain" data-v="home" aria-label="Study streak">
+    <div class="stats">
+      <div class="stat"><b id="stNum">0</b><small>day study streak</small></div>
+      <div class="stat"><b id="stBest">0</b><small>best streak</small></div>
+      <button class="btn" id="stBtn" type="button">I studied today</button>
+    </div>
+    <div class="strip" id="strip" role="img" aria-label="Last 14 days"></div>
+    <p class="meta" style="margin:8px 0 0">A day counts when you tick off homework, finish a focus session or tap the button. The last 14 days are shown, today on the right.</p>
+  </section>
+
+  <section class="sheet plain" data-v="home" aria-label="Study helper">
+    <h2 class="ch">Study helper</h2>
+    <p class="meta">Ask about school subjects, homework doubts, exam preparation or study tips. Questions that are not about studies will not be answered.</p>
+    <div class="chat" id="chat" role="log" aria-live="polite"></div>
+    <form class="cf" id="cf">
+      <input id="cq" maxlength="500" placeholder="e.g. Explain photosynthesis in simple words" aria-label="Your study question" required>
+      <button class="btn" type="submit" id="cs">Ask</button>
+    </form>
+  </section>
+
+  <section class="sheet plain" data-v="homework" aria-label="Progress">
+    <div class="stats">
+      <div class="stat"><b id="sPending">0</b><small>pending</small></div>
+      <div class="stat"><b id="sLate">0</b><small>overdue</small></div>
+      <div class="stat"><b id="sDone">0</b><small>done</small></div>
+      <div class="stat"><b id="sPct">0%</b><small>complete</small></div>
+    </div>
+    <div class="bar" role="progressbar" aria-label="Homework completed" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="barFill"></i></div>
+  </section>
+
+  <div class="cols">
+  <div class="col" data-v="homework"><h2 class="ch">Homework</h2>
+  <section class="sheet plain" aria-label="Add homework">
+    <form id="f">
+      <div class="full"><label for="task">What do you need to do?</label><input id="task" required maxlength="120" placeholder="e.g. Chapter 4 questions"></div>
+      <div><label for="subj">Subject</label>
+        <select id="subj"><option>Maths</option><option>Science</option><option>English</option><option>Hindi</option><option>Social Science</option><option>Computer</option><option>Other</option></select></div>
+      <div><label for="due">Due date</label><input id="due" type="date" required></div>
+      <div><label for="pri">Priority</label>
+        <select id="pri"><option value="normal">Normal</option><option value="high">High</option></select></div>
+      <div style="align-self:end"><button class="btn" type="submit" style="width:100%">Add homework</button></div>
+    </form>
+  </section>
+
+  <section class="sheet" aria-label="Homework list">
+    <div class="tabs" id="tabs">
+      <button type="button" data-f="pending" aria-pressed="true">Pending</button>
+      <button type="button" data-f="done" aria-pressed="false">Done</button>
+      <button type="button" data-f="all" aria-pressed="false">All</button>
+    </div>
+    <ul id="list"></ul>
+  </section>
+
+  </div>
+  <div class="col" data-v="exams"><h2 class="ch">Exam datesheet</h2>
+  <section class="sheet plain" aria-label="Exam datesheet">
+    <div class="next" id="next"></div>
+    <form id="ef">
+      <div><label for="esubj">Subject</label><select id="esubj"></select></div>
+      <div><label for="edate">Exam date</label><input id="edate" type="date" required></div>
+      <div class="full"><button class="btn" type="submit">Add exam</button></div>
+    </form>
+    <ul id="elist"></ul>
+  </section>
+
+  </div>
+  <div class="col" data-v="focus"><h2 class="ch">Focus time</h2>
+  <section class="sheet plain" aria-label="Focus timer">
+    <div class="timer">
+      <div class="clock" id="clock" aria-live="off">25:00</div>
+      <button class="btn" id="go" type="button">Start focus</button>
+      <button class="btn alt" id="reset" type="button">Reset</button>
+    </div>
+    <div style="margin-top:12px;max-width:220px"><label for="mins">Focus time (minutes)</label><input id="mins" type="number" min="1" max="180" step="1" inputmode="numeric" value="25"></div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px"><label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin:0"><input type="checkbox" id="snd" checked style="width:auto"> Play sound when time is up</label><button class="btn alt" id="tst" type="button">Test sound</button></div>
+    <p class="meta" style="margin:10px 0 0">Set any time from 1 to 180 minutes. Study without your phone, then take a short break.</p>
+  </section>
+  </div>
+  </div>
+
+  <section class="sheet plain" data-v="calendar" aria-label="Calendar">
+    <div class="calhead">
+      <button class="btn alt sm" id="cPrev" type="button" aria-label="Previous month">Prev</button>
+      <h2 class="ch" id="cTitle"></h2>
+      <button class="btn alt sm" id="cNext" type="button" aria-label="Next month">Next</button>
+      <button class="btn alt sm" id="cTodayB" type="button">Today</button>
+    </div>
+    <div class="calgrid" id="cGrid"></div>
+    <p class="meta" style="margin:10px 0 0">Dots: blue is an event, orange is homework due, green is an exam.</p>
+  </section>
+
+  <section class="sheet" data-v="calendar" aria-label="Selected day">
+    <h2 class="ch" id="dTitle"></h2>
+    <ul id="dList"></ul>
+  </section>
+
+  <section class="sheet plain" data-v="calendar" aria-label="Add event">
+    <h2 class="ch">Add event or reminder</h2>
+    <form id="evf">
+      <div class="full"><label for="evt">What is it?</label><input id="evt" required maxlength="80" placeholder="e.g. Science project submission"></div>
+      <div><label for="evd">Date</label><input id="evd" type="date" required></div>
+      <div><label for="evh">Time (optional)</label><input id="evh" type="time"></div>
+      <div><label for="evr">Remind me</label><select id="evr"><option value="">No reminder</option><option value="0">At the time</option><option value="60">1 hour before</option><option value="1440">1 day before</option></select></div>
+      <div style="align-self:end"><button class="btn" type="submit" style="width:100%">Add event</button></div>
+    </form>
+    <p class="meta">Reminders pop up with a sound only while this page is open. If no time is set, reminders use 9:00 AM.</p>
+    <button class="btn alt sm" id="nbtn" type="button" hidden>Allow phone notifications</button>
+  </section>
+
+  <section class="sheet plain" data-v="notes" aria-label="Notes">
+    <h2 class="ch">Notes by subject</h2>
+    <form id="nf">
+      <div><label for="nsubj">Subject</label><select id="nsubj"></select></div>
+      <div><label for="nfile">Files (PDF, images, text, Word, PowerPoint)</label><input id="nfile" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.md,.docx,.pptx"></div>
+      <div class="full"><button class="btn" type="submit">Save notes</button></div>
+    </form>
+    <p class="meta">Notes are saved on this device only. They are private to you and stay here without the school portal.</p>
+    <p class="meta" id="nstat" role="status"></p>
+    <div class="tabs" id="nchips" style="margin-top:12px"></div>
+    <div id="nlist"></div>
+    <div class="nv" id="nview" hidden></div>
+  </section>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
